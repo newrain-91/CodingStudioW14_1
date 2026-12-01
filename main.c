@@ -2,45 +2,45 @@
 #include <stdlib.h>
 #include <string.h>
 
-struct Record{		// ìƒí™œê´€ìƒ ê´€ë¦¬ ë ˆì½”ë“œ
-  char name[20];	// ì„±ëª…				
-  char fm;		// ì„±ë³„ ('F' ì—¬ì„±, 'M' ë‚¨ì„±)				
-  int entry;		// ì…í•™ë…„ë„ (4ìë¦¬ ìˆ«ì)
-  int room;		// ë°© í˜¸ì‹¤
-  int point;		// ë²Œì 
+struct Record{		// »ıÈ°°ü»ı °ü¸® ·¹ÄÚµå
+  char name[20];	// ¼º¸í				
+  char fm;		// ¼ºº° ('F' ¿©¼º, 'M' ³²¼º)				
+  int entry;		// ÀÔÇĞ³âµµ (4ÀÚ¸® ¼ıÀÚ)
+  int room;		// ¹æ È£½Ç
+  int point;		// ¹úÁ¡
 };
 
-int loadMembers(struct Record* p[]);		// ëª©ë¡íŒŒì¼ ì½ê¸°
-void listMembers(struct Record* p[], int n);	// ëª©ë¡ ì¶œë ¥(ë¦¬ìŠ¤íŠ¸)
-void editRoom(struct Record* p[], int n);		// í˜¸ì‹¤ ìˆ˜ì •
-void makePenalty(struct Record* p[], int n);	// ë²Œì  ë¶€ì—¬
-void findMembers(struct Record* p[], int n);	// ê²€ìƒ‰ (ì´ë¦„)
-void saveReport(struct Record* p[], int n);	// ë³´ê³ ì„œ ì €ì¥
+int loadMembers(struct Record* p[]);		// ¸ñ·ÏÆÄÀÏ ÀĞ±â
+void listMembers(struct Record* p[], int n);	// ¸ñ·Ï Ãâ·Â(¸®½ºÆ®)
+void editRoom(struct Record* p[], int n);		// È£½Ç ¼öÁ¤
+void makePenalty(struct Record* p[], int n);	// ¹úÁ¡ ºÎ¿©
+void findMembers(struct Record* p[], int n);	// °Ë»ö (ÀÌ¸§)
+void saveReport(struct Record* p[], int n);	// º¸°í¼­ ÀúÀå
 
 int main(){
-  struct Record* members[100]; 	// ìµœëŒ€ 100ëª…ê¹Œì§€ ê´€ë¦¬í•  ìˆ˜ ìˆëŠ” í¬ì¸í„° ë°°ì—´
-  int count;	// í˜„ì¬ë“±ë¡ëœ ê´€ìƒ ìˆ˜
-  int menu;	// ë©”ë‰´ë²ˆí˜¸
-  count = loadMembers(members);	// ì‹œì‘ ì „ì— íŒŒì¼ë¡œë¶€í„° ê´€ìƒ ë¦¬ìŠ¤íŠ¸ë¥¼ ëª¨ë‘ ì½ì–´ì˜¨ë‹¤.
+  struct Record* members[100]; 	// ÃÖ´ë 100¸í±îÁö °ü¸®ÇÒ ¼ö ÀÖ´Â Æ÷ÀÎÅÍ ¹è¿­
+  int count;	// ÇöÀçµî·ÏµÈ °ü»ı ¼ö
+  int menu;	// ¸Ş´º¹øÈ£
+  count = loadMembers(members);	// ½ÃÀÛ Àü¿¡ ÆÄÀÏ·ÎºÎÅÍ °ü»ı ¸®½ºÆ®¸¦ ¸ğµÎ ÀĞ¾î¿Â´Ù.
   while(1)
   {
-    printf("\n[1]ëª©ë¡ [2]í˜¸ì‹¤ë³€ê²½ [3]ë²Œì ë¶€ì—¬ [4]ê²€ìƒ‰ [5]ë³´ê³ ì„œ ì €ì¥ [0]ì¢…ë£Œ >> ");
-    scanf("%d",&menu);	// ë©”ë‰´ë¥¼ ì½ìŒ
+    printf("\n[1]¸ñ·Ï [2]È£½Çº¯°æ [3]¹úÁ¡ºÎ¿© [4]°Ë»ö [5]º¸°í¼­ ÀúÀå [0]Á¾·á >> ");
+    scanf("%d",&menu);	// ¸Ş´º¸¦ ÀĞÀ½
 
     if(menu==1){
-      listMembers(members, count);	// ëª©ë¡ ì¶œë ¥
+      listMembers(members, count);	// ¸ñ·Ï Ãâ·Â
     }
     else if(menu==2){
-      editRoom(members, count);	// í˜¸ì‹¤ ë³€ê²½
+      editRoom(members, count);	// È£½Ç º¯°æ
     }
     else if(menu==3){
-      makePenalty(members, count); // ë²Œì  ë¶€ì—¬
+      makePenalty(members, count); // ¹úÁ¡ ºÎ¿©
     }
     else if(menu==4){
-      findMembers(members, count);	// ê²€ìƒ‰
+      findMembers(members, count);	// °Ë»ö
     }
     else if(menu==5){
-      saveReport(members, count);	// ë³´ê³ ì„œ ì €ì¥
+      saveReport(members, count);	// º¸°í¼­ ÀúÀå
     }
     else {
       break;
@@ -58,27 +58,27 @@ int loadMembers(struct Record* p[]){
     n++;
   }
   fclose(file);
-  printf("%dëª…ì´ ì €ì¥ëœ íŒŒì¼ì„ ì½ì—ˆìŠµë‹ˆë‹¤.\n",n);
+  printf("%d¸íÀÌ ÀúÀåµÈ ÆÄÀÏÀ» ÀĞ¾ú½À´Ï´Ù.\n",n);
   return n;
 }
 
 void listMembers(struct Record * p[], int n){
   int i;
-  printf("\nì „ì²´ëª©ë¡ì…ë‹ˆë‹¤.\n");
-  printf("NO ì´ë¦„ ì„±ë³„ í•™ë²ˆ í˜¸ì‹¤ ë²Œì \n");
+  printf("\nÀüÃ¼¸ñ·ÏÀÔ´Ï´Ù.\n");
+  printf("NO ÀÌ¸§ ¼ºº° ÇĞ¹ø È£½Ç ¹úÁ¡\n");
 
   for(i=0; i<n; i++){
     printf("%d %s [%c] %d %d %d\n", (i+1), p[i]->name, p[i]->fm, p[i]->entry, p[i]->room, p[i]->point);
   }
 }
 
-// 15-1 ë¬¸ì œ
+// 15-1 ¹®Á¦
 void editRoom(struct Record* p[], int n){
   char name[20];
-  struct Record* rp; // ìˆ˜ì •í•  ë ˆì½”ë“œ êµ¬ì¡°ì²´ì˜ í¬ì¸í„°ê°’
+  struct Record* rp; // ¼öÁ¤ÇÒ ·¹ÄÚµå ±¸Á¶Ã¼ÀÇ Æ÷ÀÎÅÍ°ª
   int i, found=0, newroom;
 
-  printf("í˜¸ì‹¤ ë³€ê²½í•˜ë ¤ëŠ” í•™ìƒ ì´ë¦„ì€? >> ");
+  printf("È£½Ç º¯°æÇÏ·Á´Â ÇĞ»ı ÀÌ¸§Àº? >> ");
   scanf("%s", name);
   for(i=0;i<n;i++){
     if(strcmp(p[i]->name,name)==0){
@@ -88,17 +88,43 @@ void editRoom(struct Record* p[], int n){
     }
   }
   if(found==1){
-    printf("ì´ë¦„ ì„±ë³„ í•™ë²ˆ í˜¸ì‹¤ ë²Œì \n");
+    printf("ÀÌ¸§ ¼ºº° ÇĞ¹ø È£½Ç ¹úÁ¡\n");
     printf("%s [%c] %d %d %d\n", rp->name, rp->fm, rp->entry, rp->room, rp->point);
 
-    printf("ìƒˆë¡œìš´ í˜¸ì‹¤ì„ ì…ë ¥í•˜ì‹œì˜¤. >> ");
-    scanf("%d", &newroom); 
+    while (1){
+      printf("»õ·Î¿î È£½ÇÀ» ÀÔ·ÂÇÏ½Ã¿À. >> ");
+      scanf("%d", &newroom); 
 
+      if (newroom < 101 || (newroom > 115 && newroom < 201) || newroom > 215){
+        printf("¹èÁ¤ºÒ°¡(È£½Ç ¿À·ù)\n");
+        continue;
+      }
+      
+      if ((rp->fm == 'M' && newroom < 200) || (rp->fm == 'W' && newroom >= 200)){
+        printf("¹èÁ¤ºÒ°¡(Ãş ¿À·ù)\n");
+        continue;
+      }
+      
+      int count = 0;
+      for (i=0;i<n;i++){
+        if (newroom == p[i]->room){
+          count++;
+        }
+      }
+
+      if (count >= 2){
+        printf("¹èÁ¤ºÒ°¡(ÀÎ¿øÃÊ°ú)\n");
+        continue;
+      }
+
+      break;
+    }
+    
     rp->room = newroom;
-    printf("ìˆ˜ì •ì™„ë£Œ!\n");
+    printf("¼öÁ¤¿Ï·á!\n");
   }
   else{
-    printf("ì—†ëŠ” í•™ìƒì…ë‹ˆë‹¤.\n");
+    printf("¾ø´Â ÇĞ»ıÀÔ´Ï´Ù.\n");
   }
 }
 
@@ -112,7 +138,7 @@ void findMembers(struct Record * p[], int n){
   int i, count=0;
   char name[20];
   while(1){
-    printf("ê²€ìƒ‰í•˜ë ¤ëŠ” í•™ìƒ ì´ë¦„ì„ 2ê¸€ì ì´ìƒ ì…ë ¥í•˜ì„¸ìš”. >> ");
+    printf("°Ë»öÇÏ·Á´Â ÇĞ»ı ÀÌ¸§À» 2±ÛÀÚ ÀÌ»ó ÀÔ·ÂÇÏ¼¼¿ä. >> ");
     scanf("%s", name);
     if(strlen(name) > 1) break;
   }
