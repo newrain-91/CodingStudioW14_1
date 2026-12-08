@@ -130,7 +130,34 @@ void editRoom(struct Record* p[], int n){
 
 // 15-2
 void makePenalty(struct Record* p[], int n){
-  // TODO
+  char name[20];
+  struct Record* rp; // 수정할 레코드 구조체의 포인터값
+  int i, found=0, penalty;
+
+  printf("벌점 부여할 학생 이름은? >> ");
+  scanf("%s", name);
+  for(i=0;i<n;i++){
+    if(strcmp(p[i]->name,name)==0){
+      found=1;
+      rp=p[i];
+      break;
+    }
+  }
+  if(found==1){
+    printf("이름 성별 학번 호실 벌점\n");
+    printf("%s [%c] %d %d %d\n", rp->name, rp->fm, rp->entry, rp->room, rp->point);
+
+    printf("위 학생에게 벌점을 부여할까요? (YES 1, NO 0) >> ");
+    scanf("%d", &penalty);
+
+    if (penalty == 1){
+      rp->point++;
+      printf("%s 학생의 벌점은 %d점입니다.\n", rp->name, rp->point);
+    }
+  }
+  else{
+    printf("없는 학생입니다.\n");
+  }
 }
 
 // 15-3
@@ -142,7 +169,14 @@ void findMembers(struct Record * p[], int n){
     scanf("%s", name);
     if(strlen(name) > 1) break;
   }
-  // TODO
+  printf("NO 이름 성별 학번 호실 벌점\n");
+  for (i=0;i<n;i++){
+    if (strstr(p[i]->name, name) != NULL){
+      printf("%d %s [%c] %d %d %d\n", i + 1, p[i]->name, p[i]->fm, p[i]->entry, p[i]->room, p[i]->point);
+      count++;
+    }
+  }
+  printf("%d명 검색됨\n", count);
 }
 
 // 15-4
