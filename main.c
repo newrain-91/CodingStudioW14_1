@@ -183,6 +183,72 @@ void findMembers(struct Record * p[], int n){
 void saveReport(struct Record* p[], int n){
   FILE* file1;
   file1 = fopen("report.txt","wt");
-  // TODO
+  
+  int male = 0;
+  int female = 0;
+  int room[216] = {0};
+  int year[4] = {0};
+  int penalty_count = 0;
+  char roomtype[3][10]={"공실", "1인실", "2인실"};
+
+  for (int i=0;i<n;i++){
+    if (p[i]->fm == 'M'){
+      male++;
+    }
+    else if (p[i]->fm == 'F'){
+      female++;
+    }
+
+    room[p[i]->room]++;
+
+    year[p[i]->entry - 2015]++;
+
+    if (p[i]->point >= 7){
+      penalty_count++;
+    }
+  }
+
+  fprintf(file1, "다윗관 현황 보고서\n");
+  fprintf(file1, "1. 거주학생 수 : %d명 (남 %d명, 여 %d명)\n\n", n, male, female);
+
+  fprintf(file1, "2. 호실 현황\n");
+
+  for (int i=0;i<3;i++){
+    fprintf(file1, " %d) %s :", i + 1, roomtype[i]);
+    for (int j=101;j<=215;j++){
+      if (j > 115 && j < 201){
+        continue;
+      }
+
+      if (room[j] == i){
+        fprintf(file1, " %d", j);
+      }
+    }
+    fprintf(file1, "\n");
+  }
+
+  fprintf(file1, "\n3. 학번별 현황\n");
+
+  for (int i=0;i<4;i++){
+    fprintf(file1, " %d) %d학번 : %d명\n", i + 1, 2015 + i, year[i]);
+  }
+
+  fprintf(file1, "\n4. 고벌점자(7점 이상) : %d명\n", penalty_count);
+
+  for (int i=0;i<n;i++){
+    if (p[i]->point >= 7){
+      fprintf(file1, "%s(%d) ", p[i]->name, p[i]->point);
+    }
+  }
+  fprintf(file1, "\n");
+
+  fprintf(file1, "\n5. 관생 목록\n");
+  fprintf(file1, "NO	이름	성별	학번	호실	벌점\n");
+
+  for (int i=0;i<n;i++){
+    fprintf(file1, "%d\t%s\t[%c]\t\t%d\t%d\t\t%d\n", 
+      i + 1, p[i]->name, p[i]->fm, p[i]->entry, p[i]->room, p[i]->point);
+  }
+
   fclose(file1);
 }
